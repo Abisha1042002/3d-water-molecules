@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multi Liquid Cyber Blobs</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #0b0f2a, #000);
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container */
+.blob-container{
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+/* Blob */
+.blob{
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0,255,255,0.15);
+  border: 2px solid rgba(0,255,255,0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(0,255,255,0.6), inset 0 0 20px rgba(255,255,255,0.2);
+  animation: morph 6s infinite alternate;
+  display: flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Inner neon glow div */
+.glow{
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: rgba(0,255,255,0.2);
+  filter: blur(15px);
+  animation: morphInner 5s infinite alternate;
+}
+
+/* Morph animations */
+@keyframes morph{
+  0% { border-radius: 50% 50% 50% 50%; transform: scale(1) rotate(0deg);}
+  25% { border-radius: 55% 45% 60% 40%; transform: scale(1.1) rotate(15deg);}
+  50% { border-radius: 50% 55% 45% 60%; transform: scale(0.9) rotate(-10deg);}
+  75% { border-radius: 45% 60% 50% 55%; transform: scale(1.05) rotate(8deg);}
+  100% { border-radius: 50% 50% 50% 50%; transform: scale(1) rotate(0deg);}
+}
+
+@keyframes morphInner{
+  0% { border-radius: 50% 50% 50% 50%; transform: scale(1) rotate(0deg);}
+  25% { border-radius: 60% 40% 55% 45%; transform: scale(0.95) rotate(-10deg);}
+  50% { border-radius: 50% 60% 45% 50%; transform: scale(1.05) rotate(12deg);}
+  75% { border-radius: 55% 45% 60% 40%; transform: scale(1) rotate(6deg);}
+  100% { border-radius: 50% 50% 50% 50%; transform: scale(1) rotate(0deg);}
+}
+
+/* Hover glow */
+.blob:hover{
+  border-color: #00fff0;
+  box-shadow: 0 0 60px #00fff0, inset 0 0 30px rgba(255,255,255,0.3);
+}
+.blob:hover .glow{
+  background: rgba(0,255,255,0.35);
+  filter: blur(25px);
+}
+</style>
+</head>
+<body>
+
+<div class="blob-container" id="container"></div>
+
+<script>
+// Create multiple blobs
+const container = document.getElementById('container');
+const colors = ['#00ffff','#00ffea','#00ffd5','#00ffb0','#00ff88'];
+const blobCount = 6;
+
+for(let i=0;i<blobCount;i++){
+  const blob = document.createElement('div');
+  blob.classList.add('blob');
+
+  // inner glow div
+  const glow = document.createElement('div');
+  glow.classList.add('glow');
+  blob.appendChild(glow);
+
+  // random position
+  blob.style.top = Math.random()*380+'px';
+  blob.style.left = Math.random()*380+'px';
+
+  // random animation duration
+  const dur = (5 + Math.random()*3)+'s';
+  blob.style.animationDuration = dur;
+  glow.style.animationDuration = (4 + Math.random()*3)+'s';
+
+  // random neon color
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  blob.style.borderColor = color+'66';
+  blob.style.boxShadow = `0 0 30px ${color}88, inset 0 0 20px rgba(255,255,255,0.2)`;
+  glow.style.background = color+'33';
+
+  container.appendChild(blob);
+}
+</script>
+
+</body>
+</html>
